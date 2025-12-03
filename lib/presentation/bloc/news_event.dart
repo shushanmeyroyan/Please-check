@@ -8,38 +8,5 @@ abstract class NewsEvent extends Equatable {
 }
 
 class FetchNewsEvent extends NewsEvent {
-  final String? category;
-  final String? query;
-
-  const FetchNewsEvent({this.category, this.query});
-
-  @override
-  List<Object?> get props => [category, query];
+  const FetchNewsEvent();
 }
-
-class RefreshNewsEvent extends NewsEvent {
-  const RefreshNewsEvent();
-}
-
-class SearchNewsEvent extends NewsEvent {
-  final String query;
-
-  const SearchNewsEvent(this.query);
-
-  @override
-  List<Object?> get props => [query];
-}
-
-class FilterByCategoryEvent extends NewsEvent {
-  final String? category;
-
-  const FilterByCategoryEvent(this.category);
-
-  @override
-  List<Object?> get props => [category];
-}
-
-class ClearSearchEvent extends NewsEvent {
-  const ClearSearchEvent();
-}
-
