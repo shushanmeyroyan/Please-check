@@ -1,8 +1,8 @@
 // ==========================================
-// Products Data
+// Products Data - Default Products
 // ==========================================
 
-const products = {
+const defaultProducts = {
     single: [
         {
             id: 'rose-red',
@@ -20,7 +20,7 @@ const products = {
         {
             id: 'tulip-pink',
             name: 'Pink Tulip',
-            nameHy: 'Վdelays Ուdelays',
+            nameHy: 'Վdelays Уdelays',
             nameRu: 'Розовый Тюльпан',
             price: 1200,
             image: 'https://images.unsplash.com/photo-1520763185298-1b434c919102?w=400',
@@ -72,7 +72,7 @@ const products = {
         {
             id: 'orchid-purple',
             name: 'Purple Orchid',
-            nameHy: 'Մdelays Նdelays',
+            nameHy: 'Мdelays Нdelays',
             nameRu: 'Фиолетовая Орхидея',
             price: 4000,
             image: 'https://images.unsplash.com/photo-1566836610593-62a64888a216?w=400',
@@ -87,7 +87,7 @@ const products = {
         {
             id: 'romantic-roses',
             name: 'Romantic Roses',
-            nameHy: 'delays Վards',
+            nameHy: 'delays Вards',
             nameRu: 'Романтические Розы',
             price: 25000,
             image: 'https://images.unsplash.com/photo-1561181286-d3fee7d55364?w=400'
@@ -95,7 +95,7 @@ const products = {
         {
             id: 'spring-meadow',
             name: 'Spring Meadow',
-            nameHy: 'Գարdelays delays',
+            nameHy: 'Гарdelays delays',
             nameRu: 'Весенний Луг',
             price: 18000,
             image: 'https://images.unsplash.com/photo-1591886960571-74d43a9d4166?w=400'
@@ -103,7 +103,7 @@ const products = {
         {
             id: 'elegant-whites',
             name: 'Elegant Whites',
-            nameHy: 'delays Սdelays',
+            nameHy: 'delays Сdelays',
             nameRu: 'Элегантные Белые',
             price: 22000,
             image: 'https://images.unsplash.com/photo-1563241527-3004b7be0ffd?w=400'
@@ -137,7 +137,7 @@ const products = {
         {
             id: 'memorial-white',
             name: 'Memorial White',
-            nameHy: 'delays Սdelays',
+            nameHy: 'delays Сdelays',
             nameRu: 'Мемориальный Белый',
             price: 45000,
             image: 'https://images.unsplash.com/photo-1544816565-aa8c1166648f?w=400'
@@ -161,7 +161,7 @@ const products = {
         {
             id: 'rose-circle',
             name: 'Rose Circle',
-            nameHy: 'Վards delays',
+            nameHy: 'Вards delays',
             nameRu: 'Круг из Роз',
             price: 55000,
             image: 'https://images.unsplash.com/photo-1520219306100-ec69af57ed8c?w=400'
@@ -185,6 +185,12 @@ const products = {
     ]
 };
 
+// Get products (from localStorage if admin has modified, otherwise default)
+const products = (function() {
+    const stored = localStorage.getItem('adminProducts');
+    return stored ? JSON.parse(stored) : defaultProducts;
+})();
+
 // ==========================================
 // Render Products
 // ==========================================
@@ -192,55 +198,62 @@ const products = {
 function renderProducts() {
     const lang = localStorage.getItem('lang') || 'en';
     
+    // Get latest products (in case admin updated them)
+    const currentProducts = localStorage.getItem('adminProducts') 
+        ? JSON.parse(localStorage.getItem('adminProducts')) 
+        : defaultProducts;
+    
     // Render Single Flowers
     const singleGrid = document.getElementById('singleFlowersGrid');
     if (singleGrid) {
-        singleGrid.innerHTML = products.single.map(product => createProductCard(product, 'single', lang)).join('');
+        singleGrid.innerHTML = currentProducts.single.map(product => createProductCard(product, 'single', lang)).join('');
     }
     
     // Render Bouquets
     const bouquetsGrid = document.getElementById('bouquetsGrid');
     if (bouquetsGrid) {
-        bouquetsGrid.innerHTML = products.bouquets.map(product => createProductCard(product, 'bouquets', lang)).join('');
+        bouquetsGrid.innerHTML = currentProducts.bouquets.map(product => createProductCard(product, 'bouquets', lang)).join('');
     }
     
     // Render Wreaths
     const wreathsGrid = document.getElementById('wreathsGrid');
     if (wreathsGrid) {
-        wreathsGrid.innerHTML = products.wreaths.map(product => createProductCard(product, 'wreaths', lang)).join('');
+        wreathsGrid.innerHTML = currentProducts.wreaths.map(product => createProductCard(product, 'wreaths', lang)).join('');
     }
 }
 
 function createProductCard(product, category, lang) {
-    const name = lang === 'ru' ? product.nameRu : (lang === 'hy' ? product.nameHy : product.name);
+    const name = lang === 'ru' ? (product.nameRu || product.name) : (lang === 'hy' ? (product.nameHy || product.name) : product.name);
     const priceLabel = category === 'single' ? '/piece' : '';
     
     let careSection = '';
     if (category === 'single' && product.care) {
-        const careItems = product.care[lang] || product.care.en;
-        careSection = `
-            <div class="care-instructions">
-                <button class="care-toggle" onclick="toggleCare(this)">
-                    <span>${lang === 'ru' ? 'Уход' : (lang === 'hy' ? 'Խdelays' : 'Care Instructions')}</span>
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <polyline points="6 9 12 15 18 9"></polyline>
-                    </svg>
-                </button>
-                <div class="care-content">
-                    <div class="care-text">
-                        <ul>
-                            ${careItems.map(item => `<li>${item}</li>`).join('')}
-                        </ul>
+        const careItems = product.care[lang] || product.care.en || [];
+        if (careItems.length > 0) {
+            careSection = `
+                <div class="care-instructions">
+                    <button class="care-toggle" onclick="toggleCare(this)">
+                        <span>${lang === 'ru' ? 'Уход' : (lang === 'hy' ? 'Խdelays' : 'Care Instructions')}</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </button>
+                    <div class="care-content">
+                        <div class="care-text">
+                            <ul>
+                                ${careItems.map(item => `<li>${item}</li>`).join('')}
+                            </ul>
+                        </div>
                     </div>
                 </div>
-            </div>
-        `;
+            `;
+        }
     }
     
     return `
         <div class="product-card" data-product-id="${product.id}">
             <div class="product-image-wrapper">
-                <img src="${product.image}" alt="${name}" class="product-image">
+                <img src="${product.image}" alt="${name}" class="product-image" loading="lazy">
             </div>
             <div class="product-info">
                 <h3 class="product-name">${name}</h3>
@@ -248,11 +261,11 @@ function createProductCard(product, category, lang) {
                 ${careSection}
                 <div class="product-actions">
                     <div class="quantity-selector">
-                        <button class="qty-btn" onclick="changeQty('${product.id}', -1)">−</button>
-                        <input type="number" class="qty-input" id="qty-${product.id}" value="1" min="1" max="99">
-                        <button class="qty-btn" onclick="changeQty('${product.id}', 1)">+</button>
+                        <button class="qty-btn" onclick="changeQty('${product.id}', -1)" aria-label="Decrease quantity">−</button>
+                        <input type="number" class="qty-input" id="qty-${product.id}" value="1" min="1" max="99" aria-label="Quantity">
+                        <button class="qty-btn" onclick="changeQty('${product.id}', 1)" aria-label="Increase quantity">+</button>
                     </div>
-                    <button class="btn-add-cart" onclick="addToCart('${product.id}', '${category}')">
+                    <button class="btn-add-cart" onclick="addToCart('${product.id}', '${category}')" aria-label="Add to cart">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                             <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
                             <line x1="3" y1="6" x2="21" y2="6"></line>
@@ -324,8 +337,13 @@ function addToCart(productId, category) {
     const qtyInput = document.getElementById(`qty-${productId}`);
     const quantity = parseInt(qtyInput?.value) || 1;
     
+    // Get current products
+    const currentProducts = localStorage.getItem('adminProducts') 
+        ? JSON.parse(localStorage.getItem('adminProducts')) 
+        : defaultProducts;
+    
     // Find product
-    const product = products[category]?.find(p => p.id === productId);
+    const product = currentProducts[category]?.find(p => p.id === productId);
     if (!product) return;
     
     // Add to cart
@@ -338,8 +356,8 @@ function addToCart(productId, category) {
         cart.push({
             id: product.id,
             name: product.name,
-            nameHy: product.nameHy,
-            nameRu: product.nameRu,
+            nameHy: product.nameHy || product.name,
+            nameRu: product.nameRu || product.name,
             price: product.price,
             image: product.image,
             category: category,
@@ -372,4 +390,3 @@ function addToCart(productId, category) {
     // Reset quantity
     if (qtyInput) qtyInput.value = 1;
 }
-
