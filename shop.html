@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop - BellaVita Flowers</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Mulish:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="shop.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-left">
+            <a href="index.html" class="logo">BellaVita</a>
+        </div>
+        <nav class="header-right">
+            <a href="shop.html" class="nav-link active">Shop</a>
+            <a href="index.html#about" class="nav-link">About</a>
+            <a href="index.html#contact" class="nav-link">Contact</a>
+            <button class="cart-btn" onclick="openCart()">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <path d="M16 10a4 4 0 0 1-8 0"></path>
+                </svg>
+                <span class="cart-count" id="cartCount">0</span>
+            </button>
+            <div class="language-selector">
+                <button class="lang-btn" onclick="toggleLangMenu()">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="2" y1="12" x2="22" y2="12"></line>
+                        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                    </svg>
+                    <span id="currentLang">EN</span>
+                </button>
+                <div class="lang-dropdown" id="langDropdown">
+                    <button onclick="setLanguage('en', 'EN')">English</button>
+                    <button onclick="setLanguage('hy', 'ՀԱՅ')">Հայdelays</button>
+                    <button onclick="setLanguage('ru', 'РУС')">Русский</button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Shop Hero -->
+    <section class="shop-hero">
+        <h1 class="shop-title" data-i18n="shopTitle">Our Collection</h1>
+        <p class="shop-subtitle" data-i18n="shopSubtitle">Discover the perfect flowers for every occasion</p>
+    </section>
+
+    <!-- Category Navigation -->
+    <nav class="category-nav">
+        <div class="container">
+            <div class="category-tabs">
+                <button class="category-tab active" data-category="single" onclick="showCategory('single')">
+                    <span data-i18n="singleFlowers">Single Flowers</span>
+                </button>
+                <button class="category-tab" data-category="bouquets" onclick="showCategory('bouquets')">
+                    <span data-i18n="bouquets">Bouquets</span>
+                </button>
+                <button class="category-tab" data-category="wreaths" onclick="showCategory('wreaths')">
+                    <span data-i18n="wreaths">Wreaths</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Products Grid -->
+    <main class="shop-main">
+        <div class="container">
+            <!-- Single Flowers -->
+            <section class="product-section active" id="single">
+                <div class="products-grid" id="singleFlowersGrid">
+                    <!-- Products will be loaded by JavaScript -->
+                </div>
+            </section>
+
+            <!-- Bouquets -->
+            <section class="product-section" id="bouquets">
+                <div class="products-grid" id="bouquetsGrid">
+                    <!-- Products will be loaded by JavaScript -->
+                </div>
+            </section>
+
+            <!-- Wreaths -->
+            <section class="product-section" id="wreaths">
+                <div class="products-grid" id="wreathsGrid">
+                    <!-- Products will be loaded by JavaScript -->
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer" id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>BellaVita</h3>
+                    <p data-i18n="footerTagline">Bringing beauty to life, one flower at a time.</p>
+                </div>
+                <div class="footer-section">
+                    <h4 data-i18n="visitUs">Visit Us</h4>
+                    <p>123 Flower Street</p>
+                    <p>Yerevan, Armenia</p>
+                </div>
+                <div class="footer-section">
+                    <h4 data-i18n="contactUs">Contact Us</h4>
+                    <p>+374 10 123 456</p>
+                    <p>hello@bellavita.am</p>
+                </div>
+                <div class="footer-section">
+                    <h4 data-i18n="hours">Hours</h4>
+                    <p data-i18n="weekdays">Mon - Sat: 9:00 - 20:00</p>
+                    <p data-i18n="sunday">Sun: 10:00 - 18:00</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 BellaVita Flowers. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+    <aside class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3 data-i18n="yourCart">Your Cart</h3>
+            <button class="close-cart" onclick="closeCart()">×</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+        </div>
+        <div class="cart-footer" id="cartFooter">
+            <div class="cart-total">
+                <span data-i18n="total">Total:</span>
+                <span id="cartTotal">֏0</span>
+            </div>
+            <button class="btn-checkout" onclick="goToCheckout()" data-i18n="checkout">Proceed to Checkout</button>
+        </div>
+    </aside>
+
+    <script src="translations.js"></script>
+    <script src="cart.js"></script>
+    <script src="products.js"></script>
+    <script src="main.js"></script>
+    <script>
+        // Initialize shop page
+        document.addEventListener('DOMContentLoaded', () => {
+            renderProducts();
+            
+            // Check URL hash for category
+            const hash = window.location.hash.replace('#', '');
+            if (hash && ['single', 'bouquets', 'wreaths'].includes(hash)) {
+                showCategory(hash);
+            }
+        });
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - BellaVita Flowers</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Mulish:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="shop.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-left">
+            <a href="index.html" class="logo">BellaVita</a>
+        </div>
+        <nav class="header-right">
+            <a href="shop.html" class="nav-link">Shop</a>
+            <a href="index.html#about" class="nav-link">About</a>
+            <a href="index.html#contact" class="nav-link">Contact</a>
+            <div class="language-selector">
+                <button class="lang-btn" onclick="toggleLangMenu()">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="2" y1="12" x2="22" y2="12"></line>
+                        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                    </svg>
+                    <span id="currentLang">EN</span>
+                </button>
+                <div class="lang-dropdown" id="langDropdown">
+                    <button onclick="setLanguage('en', 'EN')">English</button>
+                    <button onclick="setLanguage('hy', 'ՀԱՅ')">Հdelays</button>
+                    <button onclick="setLanguage('ru', 'РУС')">Русский</button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Checkout Page -->
+    <main class="checkout-page">
+        <div class="checkout-container">
+            <h1 class="checkout-title" data-i18n="checkoutTitle">Checkout</h1>
+            
+            <div class="checkout-grid">
+                <!-- Checkout Form -->
+                <div class="checkout-form">
+                    <div class="form-section">
+                        <h3 class="form-section-title" data-i18n="contactInfo">Contact Information</h3>
+                        <div class="form-group">
+                            <label for="fullName" data-i18n="fullName">Full Name *</label>
+                            <input type="text" id="fullName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone" data-i18n="phone">Phone Number *</label>
+                            <input type="tel" id="phone" placeholder="+374 XX XXX XXX" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email" data-i18n="email">Email</label>
+                            <input type="email" id="email">
+                        </div>
+                    </div>
+                    
+                    <div class="form-section">
+                        <h3 class="form-section-title" data-i18n="deliveryDetails">Delivery Details</h3>
+                        <div class="form-group">
+                            <label for="address" data-i18n="address">Delivery Address *</label>
+                            <input type="text" id="address" placeholder="Street, Building, Apartment" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="city" data-i18n="city">City *</label>
+                            <select id="city" required>
+                                <option value="">Select city</option>
+                                <option value="yerevan">Yerevan</option>
+                                <option value="gyumri">Gyumri</option>
+                                <option value="vanadzor">Vanadzor</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="deliveryDate" data-i18n="deliveryDate">Delivery Date *</label>
+                                <input type="date" id="deliveryDate" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="deliveryTime" data-i18n="deliveryTime">Preferred Time *</label>
+                                <select id="deliveryTime" required>
+                                    <option value="">Select time</option>
+                                    <option value="09:00-12:00">09:00 - 12:00</option>
+                                    <option value="12:00-15:00">12:00 - 15:00</option>
+                                    <option value="15:00-18:00">15:00 - 18:00</option>
+                                    <option value="18:00-20:00">18:00 - 20:00</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="notes" data-i18n="notes">Special Instructions</label>
+                            <textarea id="notes" rows="3" placeholder="Any special requests or delivery notes..."></textarea>
+                        </div>
+                    </div>
+                    
+                    <div class="form-section">
+                        <h3 class="form-section-title" data-i18n="giftOption">Gift Options</h3>
+                        <div class="form-group">
+                            <label for="cardMessage" data-i18n="cardMessage">Card Message (optional)</label>
+                            <textarea id="cardMessage" rows="3" placeholder="Write a personal message for the gift card..."></textarea>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Order Summary -->
+                <div class="order-summary">
+                    <h3 class="order-summary-title" data-i18n="orderSummary">Order Summary</h3>
+                    <div class="order-items" id="orderItems">
+                        <!-- Items will be loaded by JavaScript -->
+                    </div>
+                    <div class="order-totals">
+                        <div class="order-row">
+                            <span data-i18n="subtotal">Subtotal</span>
+                            <span id="orderSubtotal">֏0</span>
+                        </div>
+                        <div class="order-row">
+                            <span data-i18n="delivery">Delivery</span>
+                            <span id="orderDelivery">֏1,500</span>
+                        </div>
+                        <div class="order-row total">
+                            <span data-i18n="total">Total</span>
+                            <span id="orderTotal">֏0</span>
+                        </div>
+                    </div>
+                    <button class="btn-place-order" onclick="placeOrder()" data-i18n="placeOrder">Place Order</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Success Modal -->
+    <div class="modal-overlay" id="successModal">
+        <div class="modal-content success-modal">
+            <div class="success-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                    <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                </svg>
+            </div>
+            <h2 data-i18n="orderSuccess">Order Placed Successfully!</h2>
+            <p data-i18n="orderSuccessMsg">Thank you for your order. We will contact you shortly to confirm the delivery details.</p>
+            <button class="btn-primary" onclick="window.location.href='index.html'" data-i18n="backHome">Back to Home</button>
+        </div>
+    </div>
+
+    <script src="translations.js"></script>
+    <script src="cart.js"></script>
+    <script src="main.js"></script>
+    <script>
+        // Set minimum date to today
+        document.addEventListener('DOMContentLoaded', () => {
+            const dateInput = document.getElementById('deliveryDate');
+            const today = new Date().toISOString().split('T')[0];
+            dateInput.min = today;
+            
+            renderOrderSummary();
+        });
+        
+        function renderOrderSummary() {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const lang = localStorage.getItem('lang') || 'en';
+            const orderItems = document.getElementById('orderItems');
+            
+            if (cart.length === 0) {
+                window.location.href = 'shop.html';
+                return;
+            }
+            
+            orderItems.innerHTML = cart.map(item => {
+                const name = lang === 'ru' ? item.nameRu : (lang === 'hy' ? item.nameHy : item.name);
+                return `
+                    <div class="order-item">
+                        <img src="${item.image}" alt="${name}" class="order-item-image">
+                        <div class="order-item-details">
+                            <div class="order-item-name">${name}</div>
+                            <div class="order-item-qty">× ${item.quantity}</div>
+                        </div>
+                        <div class="order-item-price">֏${(item.price * item.quantity).toLocaleString()}</div>
+                    </div>
+                `;
+            }).join('');
+            
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const delivery = 1500;
+            const total = subtotal + delivery;
+            
+            document.getElementById('orderSubtotal').textContent = `֏${subtotal.toLocaleString()}`;
+            document.getElementById('orderDelivery').textContent = `֏${delivery.toLocaleString()}`;
+            document.getElementById('orderTotal').textContent = `֏${total.toLocaleString()}`;
+        }
+        
+        function placeOrder() {
+            // Validate form
+            const required = ['fullName', 'phone', 'address', 'city', 'deliveryDate', 'deliveryTime'];
+            let valid = true;
+            
+            required.forEach(field => {
+                const input = document.getElementById(field);
+                if (!input.value) {
+                    input.style.borderColor = '#c0392b';
+                    valid = false;
+                } else {
+                    input.style.borderColor = '';
+                }
+            });
+            
+            if (!valid) {
+                alert('Please fill in all required fields');
+                return;
+            }
+            
+            // Show success modal
+            document.getElementById('successModal').classList.add('active');
+            
+            // Clear cart
+            localStorage.removeItem('cart');
+        }
+    </script>
+    
+    <style>
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+        
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .success-modal {
+            background: var(--white);
+            border-radius: 24px;
+            padding: 48px;
+            text-align: center;
+            max-width: 420px;
+            margin: 20px;
+        }
+        
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            background: #27ae60;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+        }
+        
+        .success-icon svg {
+            width: 40px;
+            height: 40px;
+            color: white;
+        }
+        
+        .success-modal h2 {
+            font-family: var(--font-display);
+            font-size: 28px;
+            color: var(--accent-dark);
+            margin-bottom: 16px;
+        }
+        
+        .success-modal p {
+            color: var(--text-light);
+            margin-bottom: 32px;
+            line-height: 1.6;
+        }
+    </style>
+</body>
+</html>
+
